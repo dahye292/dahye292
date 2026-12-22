@@ -165,6 +165,50 @@ Landsat 위성 지표온도, 에어코리아 대기질, 기상청 자료로 대�
 <table>
 <tr><td width="1000">
 
+<b>🎙 이음: 음성 송금 본인 확인</b><br><sub>2026.12 · 5인 팀 · iM뱅크 교육 딥러닝 프로젝트</sub>
+
+화자 인증과 합성·재생·짜깁기 탐지 등 검사 5개를 묶어, 팀 시험 세트의 5문장 판정에서 **공격 4종 통과 0%, 본인 거절 0%** 를 얻었습니다.
+
+**내 역할** · 짜깁기 탐지 CNN과 확인 문구 검사를 데이터 제작부터 최종 시험까지 맡고, 팀 녹음 품질 점검과 평가 세트 분할을 설계했습니다.
+
+<img src="./images/badges/python_e6e4e1.svg" alt="Python"> <img src="./images/badges/numpy_e6e4e1.svg" alt="NumPy"> <img src="./images/badges/scikit-learn_e6e4e1.svg" alt="scikit-learn"> <img src="https://img.shields.io/badge/PyTorch-e6e4e1?style=flat-square&logo=pytorch&logoColor=EE4C2C" alt="PyTorch"> <img src="https://img.shields.io/badge/faster--whisper-e6e4e1?style=flat-square" alt="faster-whisper"> <img src="https://img.shields.io/badge/CNN-dde5ee?style=flat-square" alt="CNN"> <img src="https://img.shields.io/badge/%EB%94%A5%ED%8E%98%EC%9D%B4%ED%81%AC%20%ED%83%90%EC%A7%80-dde5ee?style=flat-square" alt="딥페이크 탐지"> <img src="https://img.shields.io/badge/%ED%8F%89%EA%B0%80%20%EC%84%A4%EA%B3%84-dde5ee?style=flat-square" alt="평가 설계">
+
+<details>
+<summary>자세히 보기</summary>
+<br>
+
+**이음: 음성 송금에 화자 인증과 합성 음성 탐지를 더한 보안 시스템**
+
+음성 송금에서 "말한 사람이 본인이고, 지금 직접 말했는지"를 확인합니다. 사칭·AI 클론·녹음 재생·녹음 짜깁기를 검사 5개로 나눠 막고, 점수를 합쳐 **통과 · 추가 확인 · 거절**로 판정합니다.
+
+<img src="./images/eum_architecture.png" width="80%" alt="검사 5개와 결합 판정 구조도">
+
+**내 역할**
+- **짜깁기 데이터 제작**: AI 허브 숫자 발화 화자 262명을 화자 단위로 나누고, 네 유형의 학습 데이터 40,000개를 만드는 코드 작성. 길이·쉼만 보고 맞히는 지름길을 찾아 진짜와 짜깁기의 조건을 맞춤 (쉬운 유형에서 겉모양 값만으로 구분한 AUC 0.752 → 0.536)
+- **짜깁기 탐지 CNN**: 이어 붙인 위치까지 함께 학습시키고 증강·음높이·앙상블 효과를 하나씩 비교. 처음 보는 화자 54명 시험에서 AUC **0.653(로지스틱 회귀) → 0.867**
+- **약점 보강**: 단어 사이를 자른 짜깁기를 놓치는 문제를 찾아 데이터를 추가하고, 이 유형의 AUC를 **0.620 → 0.806**으로 개선
+- **확인 문구 검사**: 문구 100개와 재사용 금지·제한 시간 규칙을 만들고, Whisper 받아쓰기를 자모 단위로 비교하는 채점 함수 개발. 문장을 힌트로 주면 읽지 않은 부분까지 지어내는 것을 확인해 힌트를 뺌
+- **평가 오류 수정**: 짜깁기 50개의 정답 문장이 잘못 들어간 것을 바로잡아 확인 문구 검사의 짜깁기 구분 정확도 **24.2% → 100%**
+- **팀 데이터 관리**: 녹음 1,000개를 음향 지표와 Whisper로 이중 점검. 평가 문장과 평가 전용 생성기가 학습에 섞이지 않게 분할 설계
+- **초기 사업 분석 · 발표 자료**: 주제 변경 전 콜센터용 기획의 시장·경쟁사·오탐 비용 분석, 최종 발표 PPT 공동 제작
+
+**팀 결과** (시험 세트 262개)
+- 5문장 판정: 공격 4종 통과 0%, 평소 기기 본인 바로 통과 92.9%
+- **한계**: 화자가 팀원 5명뿐이고, 한 문장 판정에서는 사칭 5.4%·클론 2.0%·짜깁기 10.9%가 통과
+
+<img src="./images/eum_accuracy.png" width="80%" alt="검사별 한 문장 정확도">
+<img src="./images/eum_app.png" width="100%" alt="목소리 등록부터 확인 문구 읽기까지 앱 화면">
+
+<sub>데이터: AI 허브(aihub.or.kr) 한국어 음성, Zeroth-Korean, EchoFake, ASVspoof 2017, ReMASC 등. 음성·모델·팀 코드는 공개하지 않습니다.</sub>
+
+</details>
+
+</td></tr>
+</table>
+
+<table>
+<tr><td width="1000">
+
 <b>🎮 Steam 게임 반응 예측</b><br><sub>2026.10–11 · 4인 팀 · iM뱅크 교육</sub>
 
 출시 전 정보 51개로 1년 리뷰 수의 80% 범위를 예측해 시험 데이터에서 **79.3%** 적중했습니다.
